@@ -1,0 +1,14 @@
+{
+  "name": "fit-with-abhi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fit With Abhi fitness, workout, and performance-commerce platform",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "check:backend": "npm --prefix backend run check",
+    "seed": "npm --prefix backend run seed",
+    "start": "npm --prefix backend start"
+  }
+}

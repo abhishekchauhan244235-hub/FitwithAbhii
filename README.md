@@ -1,0 +1,60 @@
+# Fit With Abhi
+
+Fit With Abhi combines an interactive exercise and workout platform with a supplement and gym-gear storefront. The frontend is React + Vite with responsive CSS; the API is Express, MongoDB, and Mongoose.
+
+## Features
+
+- Interactive muscle map, workout generator, exercise library, workout plans, and fitness calculators.
+- Email/password authentication with bcrypt-hashed passwords and JWT sessions.
+- Searchable and filterable product catalog with live flavor, size, price, and stock selections.
+- Guest and signed-in shopping carts, automatic BOGO gifts, coupon validation, and stock-aware checkout.
+- UPI, Card, and Cash on Delivery order selection; order history for signed-in accounts.
+- Goal-based workout recommendations and account-synced saved plans.
+
+## Setup
+
+Requirements: Node.js 18+ and MongoDB. Configure `backend/.env` from `backend/.env.example`:
+
+```env
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=mongodb://127.0.0.1:27017/fitwithabhi
+CLIENT_URL=http://localhost:5173
+JWT_SECRET=use-a-long-random-secret
+JWT_EXPIRES_IN=7d
+```
+
+Install dependencies and seed the catalog:
+
+```bash
+npm --prefix backend install
+npm --prefix frontend install
+npm run seed
+```
+
+Start the backend and frontend in separate terminals:
+
+```bash
+npm run dev:backend
+npm run dev:frontend
+```
+
+Open the Vite URL shown in the frontend terminal (normally `http://localhost:5173`). The Vite proxy forwards `/api` requests to `http://localhost:5000`.
+
+## API
+
+Versioned routes are mounted at `/api/v1`:
+
+- `POST /auth/signup`, `POST /auth/login`, `GET /auth/me`
+- `GET /shop/products`, `GET /shop/products/:slug`
+- `GET /cart`, `POST /cart/items`, `PATCH /cart/items/:itemId`, `DELETE /cart/items/:itemId`, `POST /cart/apply-coupon`
+- `POST /orders/checkout`, `GET /orders`, `GET /orders/:id`
+- `GET /workouts/recommendations`, `GET /workouts`, `POST /workouts`
+
+`/api/auth` and the other unversioned `/api` mounts remain available for the existing fitness frontend client.
+
+## Checkout notes
+
+Checkout updates inventory, creates the order, and clears the cart inside a MongoDB transaction. Use a replica set (including a single-node local replica set) for checkout; standalone MongoDB instances do not support transactions. Payment method selection is recorded in the order, but charging a card or UPI payment requires a payment provider account and is intentionally not simulated by this app.
+
+The coupon `ABHI20` applies 20% off orders of ₹1,500 or more. `CREATINE15` applies 15% off eligible orders of ₹800 or more that include creatine. Free shipping starts at ₹2,500 after discounts.
