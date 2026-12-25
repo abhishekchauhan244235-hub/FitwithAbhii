@@ -37,7 +37,7 @@ export function AuthProvider({ children }) {
       return;
     }
     try {
-      const { data } = await api.get("/auth/me");
+      const { data } = await api.get("/v1/auth/me");
       if (data?.user) {
         setUser(data.user);
         localStorage.setItem(USER_KEY, JSON.stringify(data.user));
@@ -58,7 +58,7 @@ export function AuthProvider({ children }) {
   }, [refreshUser]);
 
   const login = async (email, password) => {
-    const { data } = await api.post("/auth/login", { email, password });
+    const { data } = await api.post("/v1/auth/login", { email, password });
     localStorage.setItem(TOKEN_KEY, data.token);
     localStorage.setItem(USER_KEY, JSON.stringify(data.user));
     setUser(data.user);
@@ -66,7 +66,7 @@ export function AuthProvider({ children }) {
   };
 
   const register = async (payload) => {
-    const { data } = await api.post("/auth/register", payload);
+    const { data } = await api.post("/v1/auth/signup", payload);
     localStorage.setItem(TOKEN_KEY, data.token);
     localStorage.setItem(USER_KEY, JSON.stringify(data.user));
     setUser(data.user);
