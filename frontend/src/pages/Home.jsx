@@ -177,7 +177,7 @@ function Home() {
                 <img
                   src="/images/coach-back-photo.jpeg"
                   alt="Coach Abhi flexing during a gym training session"
-                  className="absolute inset-0 w-full h-full object-cover object-top"
+                  className="home-hero-image absolute inset-0 w-full h-full object-cover object-top"
                 />
 
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-canvas via-canvas/90 to-transparent px-5 pt-24 pb-5">

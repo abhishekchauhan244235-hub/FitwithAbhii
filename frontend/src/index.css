@@ -21,6 +21,27 @@
   }
 }
 
+.home-hero-image {
+  animation: home-hero-image-rise 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+}
+
+@keyframes home-hero-image-rise {
+  from {
+    object-position: center 0%;
+  }
+
+  to {
+    object-position: center 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-image {
+    animation: none;
+    object-position: center 100%;
+  }
+}
+
 /* Custom subtle dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
