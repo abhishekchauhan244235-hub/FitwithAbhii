@@ -4,6 +4,7 @@ import express from "express";
 import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import mongoose from "mongoose";
+import { fileURLToPath } from "node:url";
 import connectDB, { getDatabaseStatus } from "./config/db.js";
 import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
 import { requireDatabase } from "./middleware/databaseMiddleware.js";
@@ -13,7 +14,7 @@ import cartRoutes from "./routes/cartRoutes.js";
 import ordersRoutes from "./routes/ordersRoutes.js";
 import workoutsRoutes from "./routes/workoutsRoutes.js";
 
-dotenv.config();
+dotenv.config({ path: fileURLToPath(new URL("./.env", import.meta.url)) });
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
@@ -22,12 +23,12 @@ const PORT = Number(process.env.PORT) || 5000;
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 
 const allowedOrigins = [
-  ...(process.env.CORS_ORIGIN
-    ? process.env.CORS_ORIGIN.split(",")
-    : ["http://localhost:5173", "http://127.0.0.1:5173"]),
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
   "https://fitwithabhii-git-main-abhishek-3820.vercel.app",
   "https://fitwithabhii-90zcog70z-abhishek-3820.vercel.app",
   "https://fitwithabhii.vercel.app",
+  ...(process.env.CORS_ORIGIN || "").split(","),
 ].map((origin) => origin.trim()).filter(Boolean);
 
 app.use(

@@ -1,8 +1,9 @@
 import dotenv from "dotenv";
 import mongoose from "mongoose";
+import { fileURLToPath } from "node:url";
 import Product from "./models/Product.js";
 
-dotenv.config();
+dotenv.config({ path: fileURLToPath(new URL("./.env", import.meta.url)) });
 
 const signatureBrand = "Fit With Abhi Signature";
 const products = [

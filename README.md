@@ -13,15 +13,16 @@ Fit With Abhi combines an interactive exercise and workout platform with a suppl
 
 ## Setup
 
-Requirements: Node.js 18+ and MongoDB. Configure `backend/.env` from `backend/.env.example`:
+Requirements: Node.js 18+ and MongoDB. Copy `backend/.env.example` to `backend/.env`. This is the only local `.env` file; both the backend and Vite load it.
 
 ```env
 PORT=5000
 NODE_ENV=development
 MONGODB_URI=mongodb://127.0.0.1:27017/fitwithabhi
-CLIENT_URL=http://localhost:5173
+CORS_ORIGIN=http://localhost:5173,http://127.0.0.1:5173
 JWT_SECRET=use-a-long-random-secret
 JWT_EXPIRES_IN=7d
+VITE_API_URL=/api
 ```
 
 Install all workspace dependencies and seed the catalog:
@@ -39,7 +40,7 @@ npm run dev:frontend
 ```
 
 Open the Vite URL shown in the frontend terminal (normally `http://localhost:5173`). The Vite proxy forwards `/api` requests to `http://localhost:5000`.
-For a separately hosted backend, set `VITE_API_URL` in `frontend/.env` to its origin or API base URL (for example, `https://api.example.com` or `https://api.example.com/api`). The frontend adds `/api` when it is missing; if unset, it uses the same-origin `/api` route.
+For a separately hosted backend, set `VITE_API_URL` in `backend/.env` to its origin or API base URL (for example, `https://api.example.com` or `https://api.example.com/api`). The frontend adds `/api` when it is missing; if unset, it uses the same-origin `/api` route.
 
 ## Vercel deployment
 
@@ -51,6 +52,13 @@ Configure these project environment variables in Vercel:
 - `JWT_SECRET`
 - `JWT_EXPIRES_IN` (optional; defaults to `7d`)
 - `CORS_ORIGIN` (the allowed frontend origins; include `https://fitwithabhii-git-main-abhishek-3820.vercel.app`, `https://fitwithabhii-90zcog70z-abhishek-3820.vercel.app`, and `https://fitwithabhii.vercel.app`)
+
+## Render deployment
+
+Keep local secrets in the ignored `backend/.env`; do not commit it. On Render, configure environment variables in the service dashboard instead:
+
+- Backend web service: set `MONGODB_URI`, `JWT_SECRET`, and `CORS_ORIGIN` (include the deployed frontend origin). Render provides `PORT`; `JWT_EXPIRES_IN` is optional.
+- Frontend static site: set `VITE_API_URL` to the backend API URL, such as `https://your-backend.onrender.com/api`, in the frontend build service's environment. Vite reads it at build time.
 
 ## API
 
