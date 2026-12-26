@@ -39,7 +39,7 @@ npm run dev:frontend
 ```
 
 Open the Vite URL shown in the frontend terminal (normally `http://localhost:5173`). The Vite proxy forwards `/api` requests to `http://localhost:5000`.
-For a separately hosted backend, set `VITE_API_URL` in `frontend/.env` to the API base URL, including `/api` (for example, `VITE_API_URL=https://api.example.com/api`). If it is unset, the frontend uses the local `/api` proxy.
+For a separately hosted backend, set `VITE_API_URL` in `frontend/.env` to its origin or API base URL (for example, `https://api.example.com` or `https://api.example.com/api`). The frontend adds `/api` when it is missing; if unset, it uses the same-origin `/api` route.
 
 ## Vercel deployment
 
