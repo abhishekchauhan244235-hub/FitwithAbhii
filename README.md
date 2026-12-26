@@ -24,11 +24,10 @@ JWT_SECRET=use-a-long-random-secret
 JWT_EXPIRES_IN=7d
 ```
 
-Install dependencies and seed the catalog:
+Install all workspace dependencies and seed the catalog:
 
 ```bash
-npm --prefix backend install
-npm --prefix frontend install
+npm install
 npm run seed
 ```
 
