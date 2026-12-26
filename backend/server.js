@@ -25,6 +25,7 @@ app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 const allowedOrigins = [
   "http://localhost:5173",
   "http://127.0.0.1:5173",
+  "https://fitwithabhii.onrender.com",
   "https://fitwithabhii-git-main-abhishek-3820.vercel.app",
   "https://fitwithabhii-90zcog70z-abhishek-3820.vercel.app",
   "https://fitwithabhii.vercel.app",
