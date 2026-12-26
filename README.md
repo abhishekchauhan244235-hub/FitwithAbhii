@@ -50,7 +50,7 @@ Configure these project environment variables in Vercel:
 - `MONGODB_URI`
 - `JWT_SECRET`
 - `JWT_EXPIRES_IN` (optional; defaults to `7d`)
-- `CORS_ORIGIN` (the allowed frontend origins; add the Vercel deployment origin when it is available)
+- `CORS_ORIGIN` (the allowed frontend origins; include `https://fitwithabhii-git-main-abhishek-3820.vercel.app`, `https://fitwithabhii-90zcog70z-abhishek-3820.vercel.app`, and `https://fitwithabhii.vercel.app`)
 
 ## API
 

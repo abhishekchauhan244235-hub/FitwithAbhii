@@ -21,10 +21,14 @@ const PORT = Number(process.env.PORT) || 5000;
 // Security headers & CORS
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 
-const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const allowedOrigins = [
+  ...(process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(",")
+    : ["http://localhost:5173", "http://127.0.0.1:5173"]),
+  "https://fitwithabhii-git-main-abhishek-3820.vercel.app",
+  "https://fitwithabhii-90zcog70z-abhishek-3820.vercel.app",
+  "https://fitwithabhii.vercel.app",
+].map((origin) => origin.trim()).filter(Boolean);
 
 app.use(
   cors({
