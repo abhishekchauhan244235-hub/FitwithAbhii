@@ -42,6 +42,17 @@ npm run dev:frontend
 Open the Vite URL shown in the frontend terminal (normally `http://localhost:5173`). The Vite proxy forwards `/api` requests to `http://localhost:5000`.
 For a separately hosted backend, set `VITE_API_URL` in `frontend/.env` to the API base URL, including `/api` (for example, `VITE_API_URL=https://api.example.com/api`). If it is unset, the frontend uses the local `/api` proxy.
 
+## Vercel deployment
+
+The root `vercel.json` configures Vercel Services for the Express backend and Vite frontend. Requests under `/api/` go to the backend; all other paths go to the frontend. The frontend uses `/api` by default, so keep `VITE_API_URL` unset or set it to `/api` in Vercel.
+
+Configure these project environment variables in Vercel:
+
+- `MONGODB_URI`
+- `JWT_SECRET`
+- `JWT_EXPIRES_IN` (optional; defaults to `7d`)
+- `CORS_ORIGIN` (the allowed frontend origins; add the Vercel deployment origin when it is available)
+
 ## API
 
 Versioned routes are mounted at `/api/v1`:
